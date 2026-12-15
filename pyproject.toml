@@ -1,0 +1,23 @@
+[project]
+name = "predict_future_sales_api"
+version = "1.0.0"
+description = "API de predicción (FastAPI) del modelo de Predict Future Sales."
+requires-python = "~=3.12.0"
+
+[tool.ruff]
+line-length = 79
+src = ["app", "scripts", "tests"]
+
+[tool.ruff.lint]
+extend-select = ["I", "E", "W", "D"]
+ignore = ["D100", "D104"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning", "ignore:.*httpx.*"]
